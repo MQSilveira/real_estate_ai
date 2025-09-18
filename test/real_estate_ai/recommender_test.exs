@@ -3,7 +3,7 @@ defmodule RealEstateAi.RecommenderTest do
   use ExUnit.Case, async: true
   alias RealEstateAi.{Property, Recommender}
 
-  defp build(attrs) do: attrs |> Property.new() |> elem(1)
+  defp build(attrs), do: attrs |> Property.new() |> elem(1)
 
   defp properties_list() do
     [
@@ -25,7 +25,7 @@ defmodule RealEstateAi.RecommenderTest do
       build(%{id: 16, city: "Belo Horizonte", type: "Casa", price: 650_000}),
       build(%{id: 17, city: "Belo Horizonte", type: "Casa", price: 660_000}),
       build(%{id: 18, city: "Belo Horizonte", type: "Casa", price: 670_000})
-    ] | > Enum.map(&build/1)
+    ] |> Enum.map(&build/1)
   end
 
   defp properties_with_duplicates do
