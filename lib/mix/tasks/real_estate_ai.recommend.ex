@@ -34,13 +34,12 @@ defmodule Mix.Tasks.RealEstateAi.Recommend do
 
     page = Keyword.get(opts, :page, 1)
 
-    page_size =
-      Keyword.get(opts, :per, Keyword.get(opts, :page_size, 10))
+    per =
+      Keyword.get(opts, :per, Keyword.get(opts, :per, 10))
 
     user = Data.user(user_id)
     properties = Data.properties()
-
-    recommendations = Recommender.recommend(user, properties, page: page, page_size: page_size)
+    recommendations = Recommender.recommend(user, properties, page: page, per: per)
 
     if recommendations == [] do
       Mix.shell().info("Nenhuma recomendação encontrada para o usuário #{user_id}.")
