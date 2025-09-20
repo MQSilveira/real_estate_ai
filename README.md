@@ -129,3 +129,17 @@ Usuários de exemplo (`RealEstateAi.Data.InMemory.user/1`):
 
 ---
 
+## Esforço (estimativa)
+
+- Iniciação do projeto (setup Mix, estrutura) — 1h
+- TDD / testes automatizados (ExUnit + doctest) — 2h
+- Implementação núcleo (Property, Recommender: perfil, score, paginação) — 2h
+- Dados em memória (seed + helpers) — 30min
+- CLI (Mix.Task) + formatação em tabela — 30min
+- Validações & tratamento de erros (contratos de erro) — 1h
+- Depuração & ajustes (OptionParser, flags, pequenos bugs) — 2h
+- Documentação (README, exemplos de uso) — 1h
+- Polimento & refatoração leve (nomenclatura, organização, mix format) — 30min
+
+**Total Gasto: 10h e 30min** 
+
