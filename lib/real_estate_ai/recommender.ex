@@ -29,6 +29,7 @@ defmodule RealEstateAi.Recommender do
 
       true ->
         fav_properties = Enum.filter(properties, &(&1.id in fav_ids))
+
         profiles =
           fav_properties
           |> Enum.map(&{&1.city, &1.type})
@@ -82,10 +83,9 @@ defmodule RealEstateAi.Recommender do
 
   defp paginate(list, opts) do
     page = Keyword.get(opts, :page, 1)
+
     per =
-      Keyword.get(opts, :per,
-        Keyword.get(opts, :page_size, max(length(list), 1))
-      )
+      Keyword.get(opts, :per, Keyword.get(opts, :page_size, max(length(list), 1)))
 
     start = max((page - 1) * per, 0)
     list |> Enum.drop(start) |> Enum.take(per)

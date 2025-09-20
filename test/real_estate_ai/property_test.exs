@@ -1,5 +1,4 @@
 defmodule RealEstateAi.PropertyTest do
-
   use ExUnit.Case, async: true
   doctest RealEstateAi.Property
   alias RealEstateAi.Property
@@ -20,12 +19,16 @@ defmodule RealEstateAi.PropertyTest do
     end
 
     test "retorna erro quando price não é um inteiro positivo" do
-      assert {:error, {:invalid_price, :non_positive, -100}} = Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: -100})
-      assert {:error, {:invalid_price, :not_integer, "500000"}} = Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: "500000"})
+      assert {:error, {:invalid_price, :non_positive, -100}} =
+               Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: -100})
+
+      assert {:error, {:invalid_price, :not_integer, "500000"}} =
+               Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: "500000"})
     end
 
     test "retorna erro quando price for 0 ou negativo" do
-      assert {:error, {:invalid_price, :non_positive, 0}} = Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: 0})
+      assert {:error, {:invalid_price, :non_positive, 0}} =
+               Property.new(%{id: 1, city: "São Paulo", type: "Apartamento", price: 0})
     end
 
     test "retorna erro quando o input não é um map" do

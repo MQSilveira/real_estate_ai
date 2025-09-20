@@ -73,8 +73,10 @@ defmodule RealEstateAi.Property do
   end
 
   defp validate_price(price) when is_integer(price) and price > 0, do: :ok
-  defp validate_price(price) when not is_integer(price), do: {:error, {:invalid_price, :not_integer, price}}
 
-  defp validate_price(price) when is_integer(price) and price <= 0, do: {:error, {:invalid_price, :non_positive, price}}
+  defp validate_price(price) when not is_integer(price),
+    do: {:error, {:invalid_price, :not_integer, price}}
 
+  defp validate_price(price) when is_integer(price) and price <= 0,
+    do: {:error, {:invalid_price, :non_positive, price}}
 end

@@ -1,5 +1,4 @@
 defmodule RealEstateAi.RecommenderTest do
-
   use ExUnit.Case, async: true
   alias RealEstateAi.{Property, Recommender}
 
@@ -25,7 +24,8 @@ defmodule RealEstateAi.RecommenderTest do
       build(%{id: 16, city: "Belo Horizonte", type: "Casa", price: 650_000}),
       build(%{id: 17, city: "Belo Horizonte", type: "Casa", price: 660_000}),
       build(%{id: 18, city: "Belo Horizonte", type: "Casa", price: 670_000})
-    ] |> Enum.map(&build/1)
+    ]
+    |> Enum.map(&build/1)
   end
 
   defp properties_with_duplicates do
@@ -46,12 +46,20 @@ defmodule RealEstateAi.RecommenderTest do
 
   test "propriedades duplicadas não serão recomendadas" do
     user = %{id: 1, favorite_property_ids: [1, 3]}
-    recommendations = Recommender.recommend(user, properties_with_duplicates(), page: 1, page_size: 10)
+
+    recommendations =
+      Recommender.recommend(user, properties_with_duplicates(), page: 1, page_size: 10)
+
     ids = recommendations |> Enum.map(& &1.id) |> Enum.sort()
     assert length(ids) == recommendations |> Enum.uniq_by(& &1.id) |> length()
   end
 
-  @tag :skip
+  test "página fora do intervalo retorna lista vazia" do
+    user = %{id: 1, favorite_property_ids: [1]}
+    recommendations = Recommender.recommend(user, properties_list(), page: 100, page_size: 10)
+    assert recommendations == []
+  end
+
   test "paginacao funciona corretamente" do
     user = %{id: 1, favorite_property_ids: [1]}
     recommendations_page_1 = Recommender.recommend(user, properties_list(), page: 1, page_size: 1)
