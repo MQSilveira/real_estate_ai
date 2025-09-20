@@ -12,6 +12,8 @@ defmodule RealEstateAi.Recommender do
   5. Paginacao:
      - parâmetros: página (padrão 1), tamanho da página (padrão 10)
      - retorna apenas propriedades da página solicitada
+  6. Score de Similaridade:
+     - propriedades mais próximas em preço dos favoritos são recomendadas primeiro.
   """
 
   alias RealEstateAi.Property
@@ -26,9 +28,9 @@ defmodule RealEstateAi.Recommender do
         []
 
       true ->
+        fav_properties = Enum.filter(properties, &(&1.id in fav_ids))
         profiles =
-          properties
-          |> Enum.filter(&(&1.id in fav_ids))
+          fav_properties
           |> Enum.map(&{&1.city, &1.type})
           |> Enum.uniq()
 
@@ -36,10 +38,9 @@ defmodule RealEstateAi.Recommender do
           []
         else
           properties
-          |> Enum.filter(fn p ->
-            {p.city, p.type} in profiles and p.id not in fav_ids
-          end)
+          |> Enum.filter(fn p -> {p.city, p.type} in profiles and p.id not in fav_ids end)
           |> Enum.uniq_by(& &1.id)
+          |> sort_by_similarity(fav_properties)
           |> paginate(opts)
         end
     end
@@ -50,6 +51,34 @@ defmodule RealEstateAi.Recommender do
   defp extract_favs(%{favorites: favs}) when is_list(favs), do: favs
   defp extract_favs(%{favorite_property_ids: favs}) when is_list(favs), do: favs
   defp extract_favs(_), do: []
+
+  defp sort_by_similarity(candidates, fav_properties) do
+    groups = Enum.group_by(fav_properties, &{&1.city, &1.type})
+
+    stats =
+      for {profile, favs} <- groups, into: %{} do
+        prices = Enum.map(favs, & &1.price)
+        {profile, %{median: median(prices), weight: length(favs)}}
+      end
+
+    Enum.sort_by(candidates, fn p ->
+      s = Map.fetch!(stats, {p.city, p.type})
+      dif = abs(p.price - s.median)
+      {dif, -s.weight, p.id}
+    end)
+  end
+
+  defp median(list) do
+    sorted = Enum.sort(list)
+    len = length(sorted)
+    mid = div(len, 2)
+
+    if rem(len, 2) == 1 do
+      Enum.at(sorted, mid)
+    else
+      div(Enum.at(sorted, mid - 1) + Enum.at(sorted, mid), 2)
+    end
+  end
 
   defp paginate(list, opts) do
     page = Keyword.get(opts, :page, 1)
