@@ -37,7 +37,8 @@ mix deps.get
 mix test
 mix real_estate_ai.recommend --user 1 --page 1 --page_size 2
 ```
-![alt text](image.png)
+<img width="565" height="374" alt="image" src="https://github.com/user-attachments/assets/011905e8-8209-44f4-950b-88d2f7b99d2c" />
+
 
 ## CLI — opções
 --user ou --user_id: id do usuário
@@ -51,8 +52,9 @@ Exemplos:
 mix real_estate_ai.recommend --user 1 --page 1 --page_size 2
 mix real_estate_ai.recommend -u 1 -p 1 -n 2
 ```
-Saída:
-![alt text](image-1.png)
+<img width="568" height="423" alt="image" src="https://github.com/user-attachments/assets/1d146553-7a24-44f6-85ce-fffd5ccb3dfc" />
+
+
 
 --- 
 
